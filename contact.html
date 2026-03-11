@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوفينغ هومز · اتصل بنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav id="nav">
+        <div class="logo" onclick="go('home')">
+            لوفينغ هومز
+        </div>
+        <ul class="nav-links" id="nl">
+            <li><a id="n-home" onclick="go('index')">الرئيسية</a></li>
+            <li><a id="n-services" onclick="go('services')">الخدمات</a></li>
+            <li><a id="n-packages" onclick="go('packages')">الحزم</a></li>
+            <li><a id="n-delivery" onclick="go('delivery')">التوصيل</a></li>
+            <li><a id="n-contact" class="on" onclick="go('contact')">اتصل بنا</a></li>
+        </ul>
+        <div class="ham" onclick="document.getElementById('nl').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- صفحة اتصل بنا -->
+    <div class="pg on" id="pg-contact">
+        <div class="phead">
+            <div class="bc">الرئيسية · اتصل بنا</div>
+            <h1>تحدث <span style="color: var(--acc);">معنا</span></h1>
+            <p>نسعد بالرد على كل استفساراتك</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="cw">
+            <!-- Contact info -->
+            <div class="ci">
+                <h2>نحن هنا لكم</h2>
+                <p>سواء للحجز أو الاستفسار أو طلب حزمة مخصصة — فريقنا جاهز دائماً.</p>
+
+                <div class="citem">
+                    <div class="cico">📞</div>
+                    <div><strong>الهاتف</strong><span>+852 1234 5678</span></div>
+                </div>
+                <div class="citem">
+                    <div class="cico">📧</div>
+                    <div><strong>البريد</strong><span>info@lovinghomes.hk</span></div>
+                </div>
+                <div class="citem">
+                    <div class="cico">📍</div>
+                    <div><strong>الموقع</strong><span>هونغ كونغ، شارع النجمة 88</span></div>
+                </div>
+                <div class="citem">
+                    <div class="cico">⏰</div>
+                    <div><strong>الدوام</strong><span>7ص–10م · طوارئ 24/7</span></div>
+                </div>
+                <div class="citem">
+                    <div class="cico">💬</div>
+                    <div><strong>واتساب</strong><span>+852 9876 5432</span></div>
+                </div>
+            </div>
+
+            <!-- Contact form -->
+            <div class="fbox">
+                <h3>أرسل استفسارك</h3>
+
+                <div id="form-content">
+                    <div class="frow">
+                        <div class="fg">
+                            <label>الاسم *</label>
+                            <input id="nm" placeholder="اسمك الكريم" />
+                        </div>
+                        <div class="fg">
+                            <label>الهاتف *</label>
+                            <input id="ph" placeholder="+852 ..." />
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label>البريد الإلكتروني</label>
+                        <input id="em" placeholder="your@email.com" />
+                    </div>
+
+                    <div class="frow">
+                        <div class="fg">
+                            <label>اسم كلبك</label>
+                            <input id="dn" placeholder="مثال: ماكس" />
+                        </div>
+                        <div class="fg">
+                            <label>الحزمة</label>
+                            <select id="pk">
+                                <option value="">اختر...</option>
+                                <option>المميزة – HK$380</option>
+                                <option>الكلاسيكية – HK$220</option>
+                                <option>اليومية – HK$120</option>
+                                <option>حزمة مخصصة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fg">
+                        <label>رسالتك</label>
+                        <textarea id="mg" placeholder="أخبرنا عن كلبك واحتياجاته..."></textarea>
+                    </div>
+
+                    <button class="sbtn" onclick="submitF()">إرسال الاستفسار</button>
+                </div>
+
+                <!-- Success state -->
+                <div class="ok" id="ok">
+                    <div class="ok-ico">✓</div>
+                    <h4>تم الإرسال بنجاح!</h4>
+                    <p>سيتواصل فريقنا معك خلال ساعات قليلة</p>
+                    <button onclick="resetF()">إرسال استفسار آخر</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+    <!-- الجزء العلوي من الفوتر -->
+    <div class="ft-top">
+        <!-- معلومات العلامة التجارية -->
+        <div class="ft-brand">
+            <div class="ft-logo">لوفينغ هومز</div>
+            <p>رعاية فاخرة ومحبة حقيقية لأصدقائكم الكلاب في قلب هونغ كونغ منذ 2018.</p>
+            <div class="ft-social">
+                <a class="soc-btn" title="إنستغرام">IG</a>
+                <a class="soc-btn" title="فيسبوك">FB</a>
+                <a class="soc-btn" title="واتساب">WA</a>
+                <a class="soc-btn" title="تيك توك">TK</a>
+                <a class="soc-btn" title="يوتيوب">YT</a>
+            </div>
+        </div>
+
+        <!-- روابط التنقل السريع -->
+        <div class="ft-col">
+            <h4>التنقل</h4>
+            <ul>
+                <li><a onclick="go('index')">الرئيسية</a></li>
+                <li><a onclick="go('services')">خدماتنا</a></li>
+                <li><a onclick="go('packages')">الحزم</a></li>
+                <li><a onclick="go('delivery')">التوصيل</a></li>
+                <li><a onclick="go('contact')">اتصل بنا</a></li>
+            </ul>
+        </div>
+
+        <!-- روابط الخدمات -->
+        <div class="ft-col">
+            <h4>خدماتنا</h4>
+            <ul>
+                <li><a onclick="go('services')">صالون وسبا</a></li>
+                <li><a onclick="go('services')">رعاية بيطرية</a></li>
+                <li><a onclick="go('services')">مراقبة مباشرة</a></li>
+                <li><a onclick="go('services')">تمشية الغابات</a></li>
+                <li><a onclick="go('services')">حظيرة اللعب</a></li>
+                <li><a onclick="go('services')">مساحة العشب</a></li>
+            </ul>
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="ft-col">
+            <h4>تواصل معنا</h4>
+            <div class="ft-contact-item">
+                <span class="fci">📞</span>
+                <span><strong>الهاتف</strong> +852 1234 5678</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📧</span>
+                <span><strong>البريد</strong> info@lovinghomes.hk</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📍</span>
+                <span><strong>العنوان</strong> شارع النجمة 88، هونغ كونغ</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">⏰</span>
+                <span><strong>الدوام</strong> 7ص – 10م · طوارئ 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- النشرة البريدية -->
+    <div class="ft-mid">
+        <div class="ft-mid-text">
+            <strong>اشترك في نشرتنا الإخبارية</strong>
+            عروض حصرية ونصائح لرعاية كلبك مباشرة إلى بريدك
+        </div>
+        <div class="ft-newsletter">
+            <input type="email" placeholder="بريدك الإلكتروني..." id="ftEmail" />
+            <button onclick="ftSubscribe()">اشترك الآن</button>
+        </div>
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="ft-bottom">
+        <div class="ft-copy">© 2025 لوفينغ هومز هونغ كونغ · جميع الحقوق محفوظة</div>
+        <div class="ft-badges">
+            <div class="ft-badge">الأفضل في HK 2024</div>
+            <div class="ft-badge">تقييم 4.9 / 5</div>
+            <div class="ft-badge">مرخّص ومؤمّن</div>
+        </div>
+    </div>
+</footer>
+    </div>
+
+    <!-- الأدوات المساعدة -->
+    <button id="st" onclick="scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+    <div class="widget">
+        <div class="clock-box">
+            <div class="clock-time" id="clk">--:--:--</div>
+            <div class="clock-date" id="clkd">--</div>
+        </div>
+        <div class="a11y-panel" id="a11y-panel">
+            <div class="a11y-lbl">إمكانية الوصول</div>
+            <div class="a11y-sep"></div>
+            <div class="a11y-row">
+                <span>حجم الخط</span>
+                <div class="a11y-btns">
+                    <button class="a-btn" onclick="chgFont(-1)">A−</button>
+                    <button class="a-btn" onclick="chgFont(0)">↺</button>
+                    <button class="a-btn" onclick="chgFont(1)">A+</button>
+                </div>
+            </div>
+        </div>
+        <button class="w-btn a11y-btn" onclick="toggleA11y()">♿</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

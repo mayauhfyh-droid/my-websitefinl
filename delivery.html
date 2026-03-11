@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوفينغ هومز · التوصيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav id="nav">
+        <div class="logo" onclick="go('home')">
+            لوفينغ هومز
+        </div>
+        <ul class="nav-links" id="nl">
+            <li><a id="n-home" onclick="go('index')">الرئيسية</a></li>
+            <li><a id="n-services" onclick="go('services')">الخدمات</a></li>
+            <li><a id="n-packages" onclick="go('packages')">الحزم</a></li>
+            <li><a id="n-delivery" class="on" onclick="go('delivery')">التوصيل</a></li>
+            <li><a id="n-contact" onclick="go('contact')">اتصل بنا</a></li>
+        </ul>
+        <div class="ham" onclick="document.getElementById('nl').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- صفحة التوصيل -->
+    <div class="pg on" id="pg-delivery">
+        <div class="phead">
+            <div class="bc">الرئيسية · التوصيل</div>
+            <h1>خدمة <span style="color: var(--acc);">التوصيل</span></h1>
+            <p>نوصل كلبك من وإلى باب بيتك بأمان واحترافية</p>
+            <div class="divider"></div>
+        </div>
+
+        <div class="delivery-wrap">
+            <!-- Service cards -->
+            <div class="delivery-grid">
+                <div class="delivery-card pickup">
+                    <h3>استقبال من منزلك</h3>
+                    <p>نصل إليك في الوقت المحدد، نستلم كلبك بعناية وحب، ونوصله بأمان إلى لوفينغ هومز.</p>
+                    <span class="dc-badge orange">من HK$80</span>
+                </div>
+
+                <div class="delivery-card dropoff">
+                    <h3>إيصال إلى منزلك</h3>
+                    <p>بعد إقامة ممتعة، نوصل كلبك مباشرة إلى باب منزلك سعيداً ومعافى وفي أفضل حال.</p>
+                    <span class="dc-badge green">من HK$80</span>
+                </div>
+            </div>
+
+            <!-- Features strip -->
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 36px;">
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h4>مؤمّن بالكامل</h4>
+                    <p>تغطية تأمينية شاملة طوال رحلة التوصيل</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                    <h4>تتبع مباشر</h4>
+                    <p>تابع موقع السيارة في الوقت الفعلي</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 6-4 4-4-4M4 6l4 4 4-4m12 8-4-4-4 4M4 18l4-4 4 4"/></svg></div>
+                    <h4>مكيّفة ومريحة</h4>
+                    <p>سيارات مجهزة خصيصاً لراحة الحيوانات</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <h4>في الموعد دائماً</h4>
+                    <p>التزام تام بالمواعيد المحددة</p>
+                </div>
+            </div>
+
+            <!-- Delivery form -->
+            <div class="delivery-form-box" id="dFormWrap">
+                <h3>اطلب خدمة التوصيل</h3>
+                <p>أدخل تفاصيل التوصيل وسنتواصل معك لتأكيد الموعد</p>
+
+                <!-- Direction toggle -->
+                <div class="dir-toggle">
+                    <button class="dir-btn active" id="dBtn1" onclick="setDir(1)">
+                        استقبال من منزلك
+                    </button>
+                    <button class="dir-btn" id="dBtn2" onclick="setDir(2)">
+                        إيصال إلى منزلك
+                    </button>
+                </div>
+
+                <!-- Zones -->
+                <div class="fg">
+                    <label>منطقة التوصيل في هونغ كونغ</label>
+                    <div class="zones">
+                        <span class="zone" onclick="selectZone(this)">Hong Kong Island</span>
+                        <span class="zone" onclick="selectZone(this)">Kowloon</span>
+                        <span class="zone" onclick="selectZone(this)">New Territories</span>
+                        <span class="zone" onclick="selectZone(this)">Lantau Island</span>
+                        <span class="zone" onclick="selectZone(this)">Sai Kung</span>
+                        <span class="zone" onclick="selectZone(this)">Tuen Mun</span>
+                    </div>
+                </div>
+
+                <!-- Address FROM -->
+                <div class="addr-section" id="dFromSec">
+                    <div class="addr-label">📍 عنوان الاستلام (منزلك)</div>
+                    <div class="fg" style="margin-bottom: 10px;">
+                        <input id="d-from" placeholder="المبنى، الشارع، المنطقة" />
+                    </div>
+                    <div class="fg" style="margin-bottom: 0;">
+                        <input id="d-from2" placeholder="رقم الطابق / الشقة (اختياري)" />
+                    </div>
+                </div>
+
+                <!-- Address TO -->
+                <div class="addr-section" id="dToSec">
+                    <div class="addr-label">📍 عنوان التسليم (وجهتك)</div>
+                    <div class="fg" style="margin-bottom: 10px;">
+                        <input id="d-to" placeholder="المبنى، الشارع، المنطقة" />
+                    </div>
+                    <div class="fg" style="margin-bottom: 0;">
+                        <input id="d-to2" placeholder="رقم الطابق / الشقة (اختياري)" />
+                    </div>
+                </div>
+
+                <!-- Date & time -->
+                <div class="date-row">
+                    <div class="fg">
+                        <label>📅 تاريخ التوصيل</label>
+                        <input type="date" id="d-date" />
+                    </div>
+                    <div class="fg">
+                        <label>🕐 الوقت المفضل</label>
+                        <select id="d-time">
+                            <option value="">اختر...</option>
+                            <option>7:00 – 9:00 صباحاً</option>
+                            <option>9:00 – 11:00 صباحاً</option>
+                            <option>11:00 – 13:00 ظهراً</option>
+                            <option>13:00 – 15:00 بعد الظهر</option>
+                            <option>15:00 – 17:00 بعد الظهر</option>
+                            <option>17:00 – 19:00 مساءً</option>
+                            <option>19:00 – 21:00 مساءً</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Owner info -->
+                <div class="date-row">
+                    <div class="fg">
+                        <label>اسمك الكريم *</label>
+                        <input id="d-owner" placeholder="اسم المالك" />
+                    </div>
+                    <div class="fg">
+                        <label>رقم الهاتف *</label>
+                        <input id="d-phone" type="tel" placeholder="+852 ..." />
+                    </div>
+                </div>
+
+                <!-- Dog info -->
+                <div class="date-row">
+                    <div class="fg">
+                        <label>اسم الكلب</label>
+                        <input id="d-dog" placeholder="مثال: ماكس" />
+                    </div>
+                    <div class="fg">
+                        <label>ملاحظات خاصة</label>
+                        <input id="d-notes" placeholder="مثال: خجول من الغرباء" />
+                    </div>
+                </div>
+
+                <!-- Price estimate -->
+                <div class="price-estimate">
+                    <div>
+                        <div class="est-label">التكلفة التقديرية</div>
+                        <div class="est-note">قد تتغير حسب المنطقة والوقت</div>
+                    </div>
+                    <div class="est-price" id="estPrice">HK$80+</div>
+                </div>
+
+                <button class="sbtn" onclick="submitDelivery()">
+                    تأكيد طلب التوصيل
+                </button>
+            </div>
+
+            <!-- Delivery success -->
+            <div class="delivery-ok" id="dOk">
+                <div class="ok-ico">✓</div>
+                <h3>تم استلام طلبك!</h3>
+                <p>سيتصل بك سائقنا خلال ساعة لتأكيد الموعد والمسار</p>
+                <div class="track-box">
+                    <span>الرقم المرجعي:</span>
+                    <span id="dRef">DLV-000000</span>
+                </div>
+                <br>
+                <button class="btn btn-d" onclick="resetDelivery()">طلب توصيل جديد</button>
+            </div>
+        </div>
+<footer>
+    <!-- الجزء العلوي من الفوتر -->
+    <div class="ft-top">
+        <!-- معلومات العلامة التجارية -->
+        <div class="ft-brand">
+            <div class="ft-logo">لوفينغ هومز</div>
+            <p>رعاية فاخرة ومحبة حقيقية لأصدقائكم الكلاب في قلب هونغ كونغ منذ 2018.</p>
+            <div class="ft-social">
+                <a class="soc-btn" title="إنستغرام">IG</a>
+                <a class="soc-btn" title="فيسبوك">FB</a>
+                <a class="soc-btn" title="واتساب">WA</a>
+                <a class="soc-btn" title="تيك توك">TK</a>
+                <a class="soc-btn" title="يوتيوب">YT</a>
+            </div>
+        </div>
+
+        <!-- روابط التنقل السريع -->
+        <div class="ft-col">
+            <h4>التنقل</h4>
+            <ul>
+                <li><a onclick="go('index')">الرئيسية</a></li>
+                <li><a onclick="go('services')">خدماتنا</a></li>
+                <li><a onclick="go('packages')">الحزم</a></li>
+                <li><a onclick="go('delivery')">التوصيل</a></li>
+                <li><a onclick="go('contact')">اتصل بنا</a></li>
+            </ul>
+        </div>
+
+        <!-- روابط الخدمات -->
+        <div class="ft-col">
+            <h4>خدماتنا</h4>
+            <ul>
+                <li><a onclick="go('services')">صالون وسبا</a></li>
+                <li><a onclick="go('services')">رعاية بيطرية</a></li>
+                <li><a onclick="go('services')">مراقبة مباشرة</a></li>
+                <li><a onclick="go('services')">تمشية الغابات</a></li>
+                <li><a onclick="go('services')">حظيرة اللعب</a></li>
+                <li><a onclick="go('services')">مساحة العشب</a></li>
+            </ul>
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="ft-col">
+            <h4>تواصل معنا</h4>
+            <div class="ft-contact-item">
+                <span class="fci">📞</span>
+                <span><strong>الهاتف</strong> +852 1234 5678</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📧</span>
+                <span><strong>البريد</strong> info@lovinghomes.hk</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📍</span>
+                <span><strong>العنوان</strong> شارع النجمة 88، هونغ كونغ</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">⏰</span>
+                <span><strong>الدوام</strong> 7ص – 10م · طوارئ 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- النشرة البريدية -->
+    <div class="ft-mid">
+        <div class="ft-mid-text">
+            <strong>اشترك في نشرتنا الإخبارية</strong>
+            عروض حصرية ونصائح لرعاية كلبك مباشرة إلى بريدك
+        </div>
+        <div class="ft-newsletter">
+            <input type="email" placeholder="بريدك الإلكتروني..." id="ftEmail" />
+            <button onclick="ftSubscribe()">اشترك الآن</button>
+        </div>
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="ft-bottom">
+        <div class="ft-copy">© 2025 لوفينغ هومز هونغ كونغ · جميع الحقوق محفوظة</div>
+        <div class="ft-badges">
+            <div class="ft-badge">الأفضل في HK 2024</div>
+            <div class="ft-badge">تقييم 4.9 / 5</div>
+            <div class="ft-badge">مرخّص ومؤمّن</div>
+        </div>
+    </div>
+</footer>
+    </div>
+
+    <!-- الأدوات المساعدة -->
+    <button id="st" onclick="scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+    <div class="widget">
+        <div class="clock-box">
+            <div class="clock-time" id="clk">--:--:--</div>
+            <div class="clock-date" id="clkd">--</div>
+        </div>
+        <div class="a11y-panel" id="a11y-panel">
+            <div class="a11y-lbl">♿ إمكانية الوصول</div>
+            <div class="a11y-sep"></div>
+            <div class="a11y-row">
+                <span>حجم الخط</span>
+                <div class="a11y-btns">
+                    <button class="a-btn" onclick="chgFont(-1)">A−</button>
+                    <button class="a-btn" onclick="chgFont(0)">↺</button>
+                    <button class="a-btn" onclick="chgFont(1)">A+</button>
+                </div>
+            </div>
+        </div>
+        <button class="w-btn a11y-btn" onclick="toggleA11y()" title="إمكانية الوصول">♿</button>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوفينغ هومز · الرئيسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav id="nav">
+        <div class="logo" onclick="go('home')">
+            لوفينغ <span>هومز</span> 🐾
+        </div>
+        <ul class="nav-links" id="nl">
+            <li><a id="n-home" class="on" onclick="go('index')">الرئيسية</a></li>
+            <li><a id="n-services" onclick="go('services')">الخدمات</a></li>
+            <li><a id="n-packages" onclick="go('packages')">الحزم</a></li>
+            <li><a id="n-delivery" onclick="go('delivery')">التوصيل</a></li>
+            <li><a id="n-contact" onclick="go('contact')">اتصل بنا</a></li>
+        </ul>
+        <div class="ham" onclick="document.getElementById('nl').classList.toggle('open')">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- الصفحة الرئيسية -->
+    <div class="pg on" id="pg-home">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>منزل <em>دافئ</em><br>لكلبك 🐶</h1>
+                <p>رعاية فاخرة، حب حقيقي، وخدمات متكاملة في قلب هونغ كونغ. لأن كلبك يستحق الأفضل دائماً.</p>
+                <div class="btns">
+                    <button class="btn btn-d" onclick="go('packages')">اكتشف الحزم</button>
+                    <button class="btn btn-o" onclick="go('services')">خدماتنا</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="img1.jpg" alt="كلب سعيد في لوفينغ هومز" class="hero-img" />
+                <div class="pill"><span>⭐</span> تقييم 4.9</div>
+                <div class="pill"><span class="dot"></span> متاح الآن</div>
+                <div class="pill"><span>🏆</span> الأفضل في HK</div>
+            </div>
+        </section>
+
+        <div class="stats">
+            <div class="stat"><b>+500</b><span>كلب سعيد</span></div>
+            <div class="stat"><b>9</b><span>خدمات متميزة</span></div>
+            <div class="stat"><b>24/7</b><span>رعاية بيطرية</span></div>
+            <div class="stat"><b>6+</b><span>سنوات خبرة</span></div>
+        </div>
+
+        <section class="sec">
+            <h2 class="sec-t">لماذا <span class="hi">نختلف؟</span></h2>
+            <p class="sec-s">ليس مجرد مكان إقامة — بل تجربة كاملة من الرعاية والمحبة</p>
+
+            <div class="grid">
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></div>
+                    <h4>رعاية بيطرية 24/7</h4>
+                    <p>طاقم متخصص متاح في كل وقت لصحة كلبك</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="m17 9 5-3v12l-5-3"/></svg></div>
+                    <h4>مراقبة مباشرة</h4>
+                    <p>تابع كلبك من هاتفك في أي لحظة</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-5 8-13A8 8 0 0 0 4 9c0 8 8 13 8 13z"/></svg></div>
+                    <h4>مساحات خضراء</h4>
+                    <p>مراعي آمنة وعشب طبيعي للعب والاستراحة</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1l2-4h10l2 4h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+                    <h4>توصيل واستقبال</h4>
+                    <p>نصلك في أي مكان بهونغ كونغ</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></svg></div>
+                    <h4>صالون ومنتجع</h4>
+                    <p>حلاقة واستحمام وعناية كاملة باليد المحترفة</p>
+                </div>
+                <div class="card">
+                    <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L4 14h5v8h6v-8h5z"/></svg></div>
+                    <h4>مشي في الغابات</h4>
+                    <p>جولات يومية في الطبيعة لتنشيط حواسه</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band">
+            <img src="img2.jpg" alt="لوفينغ هومز - مكان دافئ" class="cta-img" />
+            <h2>كلبك يستحق الأفضل</h2>
+            <p>احجز مكانه الآن وضمن له إقامة لا تُنسى</p>
+            <button class="btn btn-d" style="background: var(--acc); box-shadow: 0 8px 25px rgba(224,92,42,0.4);" onclick="go('contact')">
+                احجز الآن ←
+            </button>
+        </section>
+
+ <footer>
+    <!-- الجزء العلوي من الفوتر -->
+    <div class="ft-top">
+        <!-- معلومات العلامة التجارية -->
+        <div class="ft-brand">
+            <div class="ft-logo">لوفينغ هومز</div>
+            <p>رعاية فاخرة ومحبة حقيقية لأصدقائكم الكلاب في قلب هونغ كونغ منذ 2018.</p>
+            <div class="ft-social">
+                <a class="soc-btn" title="إنستغرام">IG</a>
+                <a class="soc-btn" title="فيسبوك">FB</a>
+                <a class="soc-btn" title="واتساب">WA</a>
+                <a class="soc-btn" title="تيك توك">TK</a>
+                <a class="soc-btn" title="يوتيوب">YT</a>
+            </div>
+        </div>
+
+        <!-- روابط التنقل السريع -->
+        <div class="ft-col">
+            <h4>التنقل</h4>
+            <ul>
+                <li><a onclick="go('index')">الرئيسية</a></li>
+                <li><a onclick="go('services')">خدماتنا</a></li>
+                <li><a onclick="go('packages')">الحزم</a></li>
+                <li><a onclick="go('delivery')">التوصيل</a></li>
+                <li><a onclick="go('contact')">اتصل بنا</a></li>
+            </ul>
+        </div>
+
+        <!-- روابط الخدمات -->
+        <div class="ft-col">
+            <h4>خدماتنا</h4>
+            <ul>
+                <li><a onclick="go('services')">صالون وسبا</a></li>
+                <li><a onclick="go('services')">رعاية بيطرية</a></li>
+                <li><a onclick="go('services')">مراقبة مباشرة</a></li>
+                <li><a onclick="go('services')">تمشية الغابات</a></li>
+                <li><a onclick="go('services')">حظيرة اللعب</a></li>
+                <li><a onclick="go('services')">مساحة العشب</a></li>
+            </ul>
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="ft-col">
+            <h4>تواصل معنا</h4>
+            <div class="ft-contact-item">
+                <span class="fci">📞</span>
+                <span><strong>الهاتف</strong> +852 1234 5678</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📧</span>
+                <span><strong>البريد</strong> info@lovinghomes.hk</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">📍</span>
+                <span><strong>العنوان</strong> شارع النجمة 88، هونغ كونغ</span>
+            </div>
+            <div class="ft-contact-item">
+                <span class="fci">⏰</span>
+                <span><strong>الدوام</strong> 7ص – 10م · طوارئ 24/7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- النشرة البريدية -->
+    <div class="ft-mid">
+        <div class="ft-mid-text">
+            <strong>اشترك في نشرتنا الإخبارية</strong>
+            عروض حصرية ونصائح لرعاية كلبك مباشرة إلى بريدك
+        </div>
+        <div class="ft-newsletter">
+            <input type="email" placeholder="بريدك الإلكتروني..." id="ftEmail" />
+            <button onclick="ftSubscribe()">اشترك الآن</button>
+        </div>
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="ft-bottom">
+        <div class="ft-copy">© 2025 لوفينغ هومز هونغ كونغ · جميع الحقوق محفوظة</div>
+        <div class="ft-badges">
+            <div class="ft-badge">الأفضل في HK 2024</div>
+            <div class="ft-badge">تقييم 4.9 / 5</div>
+            <div class="ft-badge">مرخّص ومؤمّن</div>
+        </div>
+    </div>
+</footer>
+    </div>
+
+    <!-- الأدوات المساعدة -->
+    <button id="st" onclick="scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+    <div class="widget">
+        <div class="clock-box">
+            <div class="clock-time" id="clk">--:--:--</div>
+            <div class="clock-date" id="clkd">--</div>
+        </div>
+        <div class="a11y-panel" id="a11y-panel">
+            <div class="a11y-lbl">♿ إمكانية الوصول</div>
+            <div class="a11y-sep"></div>
+            <div class="a11y-row">
+                <span>حجم الخط</span>
+                <div class="a11y-btns">
+                    <button class="a-btn" onclick="chgFont(-1)" title="تصغير الخط">A−</button>
+                    <button class="a-btn" onclick="chgFont(0)" title="إعادة تعيين">↺</button>
+                    <button class="a-btn" onclick="chgFont(1)" title="تكبير الخط">A+</button>
+                </div>
+            </div>
+        </div>
+        <button class="w-btn a11y-btn" onclick="toggleA11y()" title="إمكانية الوصول">♿</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
